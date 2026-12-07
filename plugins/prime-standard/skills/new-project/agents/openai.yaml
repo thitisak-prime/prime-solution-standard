@@ -1,0 +1,3 @@
+# Codex: ปิดการเรียกอัตโนมัติ ต้องพิมพ์ $ชื่อสกิล เอง
+policy:
+  allow_implicit_invocation: false

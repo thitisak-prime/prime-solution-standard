@@ -1,0 +1,12 @@
+{
+  "name": "prime-solution",
+  "owner": { "name": "thitisak-prime" },
+  "metadata": { "description": "Prime Solution plugins for AI coding assistants" },
+  "plugins": [
+    {
+      "name": "prime-standard",
+      "source": "./plugins/prime-standard",
+      "description": "Prime Solution coding standards and workflows"
+    }
+  ]
+}

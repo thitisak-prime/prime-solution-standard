@@ -1,0 +1,34 @@
+# ติดตั้งสกิลของ Prime Solution ให้ AI หลายตัว (Windows / PowerShell)
+# ตัวอย่าง:
+#   .\scripts\install.ps1 -Agent codex
+#   .\scripts\install.ps1 -Agent codex,cursor,copilot -Scope project -ProjectPath E:\primesolutionstudio\prime-wms-web
+param(
+  [string[]]$Agent = @('codex'),
+  [ValidateSet('user', 'project')][string]$Scope = 'user',
+  [string]$ProjectPath = (Get-Location).Path
+)
+$ErrorActionPreference = 'Stop'
+$src = Join-Path $PSScriptRoot '..\plugins\prime-standard\skills' | Resolve-Path
+
+# ที่อยู่โฟลเดอร์สกิลของแต่ละ AI: user = ทุกโปรเจกต์, project = เฉพาะโปรเจกต์
+$targets = @{
+  codex   = @{ user = '~\.agents\skills';  project = '.agents\skills' }
+  agents  = @{ user = '~\.agents\skills';  project = '.agents\skills' }
+  claude  = @{ user = '~\.claude\skills';  project = '.claude\skills' }
+  copilot = @{ user = '~\.copilot\skills'; project = '.github\skills' }
+  cursor  = @{ user = '~\.cursor\skills';  project = '.cursor\skills' }
+  gemini  = @{ user = '~\.gemini\skills';  project = '.gemini\skills' }
+}
+
+foreach ($a in $Agent) {
+  if (-not $targets.ContainsKey($a)) { Write-Warning "ไม่รู้จัก agent: $a (ใช้ได้: $($targets.Keys -join ', '))"; continue }
+  $rel = $targets[$a][$Scope]
+  $dest = if ($Scope -eq 'user') { $rel -replace '^~', $HOME } else { Join-Path $ProjectPath $rel }
+  New-Item -ItemType Directory -Force -Path $dest | Out-Null
+  Get-ChildItem $src -Directory | ForEach-Object {
+    $to = Join-Path $dest $_.Name
+    if (Test-Path $to) { Remove-Item $to -Recurse -Force }
+    Copy-Item $_.FullName $to -Recurse
+  }
+  Write-Host "[$a] ติดตั้งแล้วที่ $dest"
+}
