@@ -7,7 +7,7 @@
 ## โครงสร้าง
 ```
 .claude-plugin/marketplace.json     รายชื่อ plugin ใน repo
-plugins/prime-standard/
+plugins/prime/
   .claude-plugin/plugin.json        ข้อมูล plugin
   skills/                           สกิลทั้งหมด
   agents/                           subagent (ยังว่าง)
@@ -30,7 +30,7 @@ docs/writing-skills.md              วิธีเขียนสกิล
 ## กฎการตั้งชื่อ (สรุป)
 
 ใช้กับ **โค้ดใหม่เท่านั้น** ไม่ rename ของเดิม ยกเว้นมีคนสั่งให้แก้ตรงๆ
-รายละเอียดเต็ม: [vue.md](plugins/prime-standard/skills/naming-convention/references/vue.md) · [go.md](plugins/prime-standard/skills/naming-convention/references/go.md)
+รายละเอียดเต็ม: [vue.md](plugins/prime/skills/naming-convention/references/vue.md) · [go.md](plugins/prime/skills/naming-convention/references/go.md)
 
 ### Vue 3 + TypeScript
 | สิ่งที่ตั้งชื่อ | รูปแบบ | ตัวอย่าง |
@@ -75,9 +75,9 @@ docs/writing-skills.md              วิธีเขียนสกิล
 ### Claude Code (แบบ plugin)
 ```
 /plugin marketplace add https://github.com/thitisak-prime/prime-solution-standard.git
-/plugin install prime-standard@prime-solution
+/plugin install prime@prime
 ```
-อัปเดต: `/plugin marketplace update prime-solution` (Claude Code เห็นเวอร์ชันใหม่จาก `version` ใน `plugin.json`)
+อัปเดต: `/plugin marketplace update prime` (Claude Code เห็นเวอร์ชันใหม่จาก `version` ใน `plugin.json`)
 
 ### Codex, Cursor, GitHub Copilot, Gemini CLI และตัวอื่น (ใช้สคริปต์)
 clone ครั้งเดียว แล้วรันสคริปต์
@@ -118,6 +118,6 @@ SCOPE=project PROJECT=../prime-wms-web ./scripts/install.sh codex cursor
 ### เรียกใช้สกิลแบบ manual
 | AI | วิธีเรียก |
 |---|---|
-| Claude Code | `/new-project`, `/review-local fe=..\prime-wms-web be=..\prime-wms-packing-core` |
+| Claude Code (plugin) | `/prime:review-local fe=..\prime-wms-web be=..\prime-wms-packing-core` |
 | Codex | `$new-project`, `$review-local fe=... be=...` หรือ `/skills` |
 | ตัวอื่น | ดูเอกสารของแต่ละตัว |

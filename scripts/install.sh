@@ -7,7 +7,7 @@
 set -euo pipefail
 # ดึงเวอร์ชันล่าสุดก่อนติดตั้ง
 [ "${UPDATE:-0}" = 1 ] && git -C "$(dirname "$0")/.." pull --ff-only
-SRC="$(cd "$(dirname "$0")/../plugins/prime-standard/skills" && pwd)"
+SRC="$(cd "$(dirname "$0")/../plugins/prime/skills" && pwd)"
 SCOPE="${SCOPE:-user}"
 PROJECT="${PROJECT:-$PWD}"
 [ $# -eq 0 ] && set -- codex

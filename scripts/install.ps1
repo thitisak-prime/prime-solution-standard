@@ -17,7 +17,7 @@ if ($Update) {
   git -C $repo pull --ff-only
   if ($LASTEXITCODE -ne 0) { throw 'git pull ไม่สำเร็จ (มีไฟล์แก้ค้างในเครื่อง หรือเข้า repo ไม่ได้)' }
 }
-$src = Join-Path $PSScriptRoot '..\plugins\prime-standard\skills' | Resolve-Path
+$src = Join-Path $PSScriptRoot '..\plugins\prime\skills' | Resolve-Path
 # แปลง path relative เป็น path เต็มของเครื่องนี้
 if ($Scope -eq 'project') { $ProjectPath = (Resolve-Path $ProjectPath).Path }
 
