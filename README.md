@@ -74,12 +74,18 @@ docs/writing-skills.md              วิธีเขียนสกิล
 
 ### Claude Code (แบบ plugin)
 ```
-/plugin marketplace add thitisak-prime/prime-solution-standard
+/plugin marketplace add https://github.com/thitisak-prime/prime-solution-standard.git
 /plugin install prime-standard@prime-solution
 ```
+อัปเดต: `/plugin marketplace update prime-solution` (Claude Code เห็นเวอร์ชันใหม่จาก `version` ใน `plugin.json`)
 
 ### Codex, Cursor, GitHub Copilot, Gemini CLI และตัวอื่น (ใช้สคริปต์)
-clone repo นี้ก่อน แล้วรัน
+clone ครั้งเดียว แล้วรันสคริปต์
+
+```
+git clone https://github.com/thitisak-prime/prime-solution-standard.git
+cd prime-solution-standard
+```
 
 Windows (PowerShell):
 ```powershell
@@ -103,7 +109,11 @@ SCOPE=project PROJECT=../prime-wms-web ./scripts/install.sh codex cursor
 
 `-ProjectPath` ใส่ path เต็มหรือ path แบบ relative ก็ได้ สคริปต์หาโฟลเดอร์สกิลจากที่อยู่ของตัวเอง จึงใช้ได้ทุกเครื่องไม่ว่าจะ clone ไว้ที่ไหน
 
-อัปเดตสกิล: `git pull` แล้วรันสคริปต์ซ้ำ (สคริปต์จะเขียนทับสกิลชื่อเดิม)
+อัปเดตสกิล: รันคำสั่งเดิมเพิ่ม `-Update` (PowerShell) หรือ `UPDATE=1` (bash) สคริปต์จะ `git pull` แล้วติดตั้งทับให้
+
+```powershell
+.\scripts\install.ps1 -Agent codex -Update
+```
 
 ### เรียกใช้สกิลแบบ manual
 | AI | วิธีเรียก |

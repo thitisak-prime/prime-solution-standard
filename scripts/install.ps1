@@ -1,14 +1,22 @@
 # ติดตั้งสกิลของ Prime Solution ให้ AI หลายตัว (Windows / PowerShell)
 # ตัวอย่าง:
 #   .\scripts\install.ps1 -Agent codex
+#   .\scripts\install.ps1 -Agent codex -Update      # ดึงเวอร์ชันล่าสุดจาก git แล้วติดตั้งทับ
 #   .\scripts\install.ps1 -Agent codex,cursor -Scope project -ProjectPath ..\prime-wms-web
 # -ProjectPath ใส่ได้ทั้ง path เต็มหรือ path แบบ relative (ไม่ใส่ = โฟลเดอร์ปัจจุบัน)
 param(
   [string[]]$Agent = @('codex'),
   [ValidateSet('user', 'project')][string]$Scope = 'user',
-  [string]$ProjectPath = (Get-Location).Path
+  [string]$ProjectPath = (Get-Location).Path,
+  [switch]$Update
 )
 $ErrorActionPreference = 'Stop'
+$repo = Join-Path $PSScriptRoot '..' | Resolve-Path
+if ($Update) {
+  # ดึงเวอร์ชันล่าสุดก่อนติดตั้ง
+  git -C $repo pull --ff-only
+  if ($LASTEXITCODE -ne 0) { throw 'git pull ไม่สำเร็จ (มีไฟล์แก้ค้างในเครื่อง หรือเข้า repo ไม่ได้)' }
+}
 $src = Join-Path $PSScriptRoot '..\plugins\prime-standard\skills' | Resolve-Path
 # แปลง path relative เป็น path เต็มของเครื่องนี้
 if ($Scope -eq 'project') { $ProjectPath = (Resolve-Path $ProjectPath).Path }
