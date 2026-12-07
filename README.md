@@ -2,6 +2,8 @@
 
 มาตรฐานการเขียนโค้ดและเวิร์กโฟลว์ของ Prime Solution ในรูปแบบ plugin สำหรับ AI
 
+อ่านเพิ่มเติมได้ที่ https://claude.ai/artifact/4aCce2knwWimy7QhKoeM6d#ff753d3a-20da
+
 ## โครงสร้าง
 ```
 .claude-plugin/marketplace.json     รายชื่อ plugin ใน repo
@@ -22,6 +24,48 @@ docs/writing-skills.md              วิธีเขียนสกิล
 | commit-message | อัตโนมัติ |
 | new-project | เรียกใช้เอง `/new-project` |
 | code-review | เรียกใช้เอง `/code-review` |
+| review-local | เรียกใช้เอง `/review-local fe=<หน้าบ้าน> be=<หลังบ้าน> [commit=<sha>]` |
+
+## กฎการตั้งชื่อ (สรุป)
+
+ใช้กับ **โค้ดใหม่เท่านั้น** ไม่ rename ของเดิม ยกเว้นมีคนสั่งให้แก้ตรงๆ
+รายละเอียดเต็ม: [vue.md](plugins/prime-standard/skills/naming-convention/references/vue.md) · [go.md](plugins/prime-standard/skills/naming-convention/references/go.md)
+
+### Vue 3 + TypeScript
+| สิ่งที่ตั้งชื่อ | รูปแบบ | ตัวอย่าง |
+|---|---|---|
+| โฟลเดอร์ | kebab-case | `customer-order/` |
+| Component | PascalCase (ไม่ใช้ `index.vue`) | `PackingCreate.vue` |
+| Store / Type / Service | kebab-case + ประเภท | `packing-detail.store.ts`, `packing-list.type.ts`, `packing-api.service.ts` |
+| Composable | `useXxx.ts` (ยังไม่ยืนยัน) | `usePackingScan.ts` |
+| ตัวแปร / ฟังก์ชัน | camelCase | `selectedRowKeys` |
+| ฟังก์ชันรับ event | `handle` + เหตุการณ์ | `handleCloseCarton` |
+| Boolean | `is` / `has` / `can` / `should` | `isLoading` |
+| Pinia store | `use` + ชื่อ + `Store` | `usePackingDetailStore` |
+| Props / emits ใน template | kebab-case | `:data-product`, `@remove-row` |
+| ค่าคงที่ | UPPER_SNAKE_CASE | `MAX_PAGE_SIZE` |
+| Type ส่งไป / รับจาก API | PascalCase + `Request` / `Response` | `CancelPackingRequest` |
+| Type ฟอร์ม / แถวตาราง | PascalCase + `Form` / `Row` | `PackingSearchForm`, `PackingOutboundRow` |
+
+### Go
+| สิ่งที่ตั้งชื่อ | รูปแบบ | ตัวอย่าง |
+|---|---|---|
+| ไฟล์ | kebab-case | `cancel-packing.go`, `cancel-packing_test.go` |
+| Package / โฟลเดอร์ package | ตัวเล็กคำเดียว | `package packing` |
+| Exported | PascalCase | `CancelPacking` |
+| ภายใน package | camelCase | `generatePackageNo` |
+| ตัวย่อ | ตัวใหญ่ทั้งคำ | `TenantID`, `GetPackingSO`, `BaseURL` |
+| Request / Response struct | action + `Request` / `Response` | `CancelPackingRequest` |
+| ค่าคงที่ | PascalCase / camelCase | `StatusCanceled` |
+| Receiver | 1–2 ตัวอักษร | `func (p *Packing)` |
+
+### ร่วมกัน
+| สิ่งที่ตั้งชื่อ | รูปแบบ | ตัวอย่าง |
+|---|---|---|
+| ตาราง / คอลัมน์ DB | snake_case | `packing_item`, `create_dtm` |
+| JSON field / json tag | snake_case ตรงกับชื่อ field | `PackingItemID` → `"packing_item_id"` |
+| API route | kebab-case | `POST /packing/get-packing-so` |
+| Comment | ภาษาไทย 1 บรรทัด อธิบายเหตุผล | `// ปิด packing ก่อน เพราะ outbound ต้องเห็นสถานะใหม่` |
 
 ## ติดตั้ง
 
@@ -39,7 +83,7 @@ clone repo นี้ก่อน แล้วรัน
 Windows (PowerShell):
 ```powershell
 .\scripts\install.ps1 -Agent codex                          # ติดตั้งให้ทุกโปรเจกต์
-.\scripts\install.ps1 -Agent codex,cursor -Scope project -ProjectPath E:\primesolutionstudio\prime-wms-web
+.\scripts\install.ps1 -Agent codex,cursor -Scope project -ProjectPath ..\prime-wms-web
 ```
 
 macOS / Linux / Git Bash:
@@ -56,11 +100,13 @@ SCOPE=project PROJECT=../prime-wms-web ./scripts/install.sh codex cursor
 | `cursor` | `~/.cursor/skills` | `.cursor/skills` |
 | `gemini` | `~/.gemini/skills` | `.gemini/skills` |
 
+`-ProjectPath` ใส่ path เต็มหรือ path แบบ relative ก็ได้ สคริปต์หาโฟลเดอร์สกิลจากที่อยู่ของตัวเอง จึงใช้ได้ทุกเครื่องไม่ว่าจะ clone ไว้ที่ไหน
+
 อัปเดตสกิล: `git pull` แล้วรันสคริปต์ซ้ำ (สคริปต์จะเขียนทับสกิลชื่อเดิม)
 
 ### เรียกใช้สกิลแบบ manual
 | AI | วิธีเรียก |
 |---|---|
-| Claude Code | `/new-project` |
-| Codex | `$new-project` หรือ `/skills` |
+| Claude Code | `/new-project`, `/review-local fe=..\prime-wms-web be=..\prime-wms-packing-core` |
+| Codex | `$new-project`, `$review-local fe=... be=...` หรือ `/skills` |
 | ตัวอื่น | ดูเอกสารของแต่ละตัว |

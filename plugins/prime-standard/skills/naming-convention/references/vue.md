@@ -9,7 +9,7 @@
 | Type | kebab-case + `.type.ts` | `packing-list.type.ts` |
 | Service | kebab-case + `-api.service.ts` | `packing-api.service.ts` |
 | Test | ชื่อไฟล์เดิม + `.spec.ts` | `packing-detail.store.spec.ts` |
-| Composable | TODO: ยังไม่ตัดสินใจ (`useXxx.ts` แบบเดิม หรือ `use-xxx.ts`) | |
+| Composable | ยังไม่ยืนยัน: ระหว่างนี้ใช้ `use` + PascalCase + `.ts` ตามของเดิม | `usePackingScan.ts` |
 
 ไม่ใช้ `index.vue` สำหรับ component ใหม่
 
@@ -26,4 +26,14 @@
 | ค่าคงที่ | UPPER_SNAKE_CASE | `MAX_PAGE_SIZE` |
 
 ## Type / Interface
-TODO: ยังไม่ตัดสินใจเรื่องคำลงท้าย (Request / Response / Dto / Form / Row ฯลฯ)
+ชื่อเป็น PascalCase และลงท้ายตามหน้าที่:
+
+| ใช้กับ | คำลงท้าย | ตัวอย่าง |
+|---|---|---|
+| ข้อมูลที่ส่งไป API | `Request` | `CancelPackingRequest` |
+| ข้อมูลที่ API ตอบกลับ | `Response` | `GetPackingOutboundResponse` |
+| ข้อมูลในฟอร์มหน้าจอ | `Form` | `PackingSearchForm` |
+| ข้อมูล 1 แถวในตาราง | `Row` | `PackingOutboundRow` |
+
+- ไม่ใช้ `Dto`, `Req`, `Interface`, `Table` กับ type ใหม่
+- field ใน `Request` / `Response` เป็น snake_case ตาม API ส่วน `Form` / `Row` เป็น camelCase

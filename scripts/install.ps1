@@ -1,7 +1,8 @@
 # ติดตั้งสกิลของ Prime Solution ให้ AI หลายตัว (Windows / PowerShell)
 # ตัวอย่าง:
 #   .\scripts\install.ps1 -Agent codex
-#   .\scripts\install.ps1 -Agent codex,cursor,copilot -Scope project -ProjectPath E:\primesolutionstudio\prime-wms-web
+#   .\scripts\install.ps1 -Agent codex,cursor -Scope project -ProjectPath ..\prime-wms-web
+# -ProjectPath ใส่ได้ทั้ง path เต็มหรือ path แบบ relative (ไม่ใส่ = โฟลเดอร์ปัจจุบัน)
 param(
   [string[]]$Agent = @('codex'),
   [ValidateSet('user', 'project')][string]$Scope = 'user',
@@ -9,6 +10,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $src = Join-Path $PSScriptRoot '..\plugins\prime-standard\skills' | Resolve-Path
+# แปลง path relative เป็น path เต็มของเครื่องนี้
+if ($Scope -eq 'project') { $ProjectPath = (Resolve-Path $ProjectPath).Path }
 
 # ที่อยู่โฟลเดอร์สกิลของแต่ละ AI: user = ทุกโปรเจกต์, project = เฉพาะโปรเจกต์
 $targets = @{
