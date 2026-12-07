@@ -1,0 +1,3 @@
+# Codex: ปิดการเรียกอัตโนมัติ ต้องพิมพ์ $review-git เอง
+policy:
+  allow_implicit_invocation: false
