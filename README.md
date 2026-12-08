@@ -23,6 +23,7 @@ docs/writing-skills.md              วิธีเขียนสกิล
 | code-style | อัตโนมัติ |
 | commit-message | อัตโนมัติ |
 | branch-name | อัตโนมัติ (ตั้งชื่อ branch ตอนเริ่มพัฒนา) |
+| pr-description | อัตโนมัติ (กรอกรายละเอียด PR ตามแม่แบบ ตอนเปิด PR) |
 | new-project | เรียกใช้เอง `/new-project` |
 | code-review | เรียกใช้เอง `/code-review` |
 | review-local | เรียกใช้เอง `/review-local fe=<หน้าบ้าน> be=<หลังบ้าน> [commit=<sha>]` |
