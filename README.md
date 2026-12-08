@@ -22,6 +22,7 @@ docs/writing-skills.md              วิธีเขียนสกิล
 | naming-convention | อัตโนมัติ |
 | code-style | อัตโนมัติ |
 | commit-message | อัตโนมัติ |
+| branch-name | อัตโนมัติ (ตั้งชื่อ branch ตอนเริ่มพัฒนา) |
 | new-project | เรียกใช้เอง `/new-project` |
 | code-review | เรียกใช้เอง `/code-review` |
 | review-local | เรียกใช้เอง `/review-local fe=<หน้าบ้าน> be=<หลังบ้าน> [commit=<sha>]` |
@@ -68,6 +69,10 @@ docs/writing-skills.md              วิธีเขียนสกิล
 | JSON field / json tag | snake_case ตรงกับชื่อ field | `PackingItemID` → `"packing_item_id"` |
 | API route | kebab-case | `POST /packing/get-packing-so` |
 | Comment | ภาษาไทย 1 บรรทัด อธิบายเหตุผล | `// ปิด packing ก่อน เพราะ outbound ต้องเห็นสถานะใหม่` |
+
+### Branch
+`<type>/<เรื่อง>` ตัวเล็ก kebab-case ภาษาอังกฤษ 2–5 คำ เช่น `feat/alternative-unit` `fix/pack-confirm-double-submit`
+type: `feat` `fix` `hotfix` `refactor` `chore` `docs` · ห้าม `feature/` ห้ามชื่อคน ชื่อลูกค้า วันที่ · branch ถาวรและ branch เก่าไม่ต้อง rename
 
 ## ติดตั้ง
 
