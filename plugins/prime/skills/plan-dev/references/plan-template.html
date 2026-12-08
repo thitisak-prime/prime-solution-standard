@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผน: ชื่องาน</title>
+<!-- แม่แบบแผนงานของ plan-dev ธีม Prime Solution: เนื้อหาด้านล่างเป็นตัวอย่าง ให้แทนด้วยงานจริงทั้งหมด เก็บโครงหัวข้อ class และสีไว้
+     ถ้าไม่มีอินเทอร์เน็ต ฟอนต์จะ fallback เป็นฟอนต์ระบบ หน้ายังอ่านได้ปกติ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Prompt:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work document, calm and corporate, in the Prime Solution brand
+   IDEA a printed project brief from the company: navy cover band, white pages, the logo's angled cut used as the one motif
+   PICTURE the before/after wireframe pair, set large on a navy-tinted plate
+   COLOUR brand navy #112a49 cover and ink, white page, cool grey panels, coral only for "what changes"
+   TYPE Montserrat (the logo's geometry) + Prompt for Thai headings, IBM Plex Sans Thai for text
+   LAYOUT laptop: navy cover with title and key figures, then one 900px column; phone: same order stacked */
+:root{color-scheme:light dark;--navy:#112a49;--bg:light-dark(#ffffff,#0a1830);--panel:light-dark(#f2f4f8,#12284a);--card:light-dark(#ffffff,#152e52);--ink:light-dark(#112a49,#eaf0f8);--soft:light-dark(#55657d,#9fb0c8);--line:light-dark(#dde3ec,#244068);--sky:light-dark(#2f5fb3,#8fb4ff);--hot:#ff6b3d;--wf:light-dark(#d5dbe4,#2f4a72);--wf2:light-dark(#eef1f6,#1b355c);--good:light-dark(#137a4a,#5fd39a);--warn:light-dark(#a35a00,#f5b54a);--bad:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.facts b{font-family:Montserrat,Prompt,"IBM Plex Sans Thai",sans-serif}
+code{background:var(--wf2);border-radius:5px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 96px;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),calc(100% - 56px) 100%,0 100%)}
+.cover .wrap{max-width:900px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.04em;margin:0 0 40px}
+.brand i{display:inline-block;width:10px;height:22px;background:#fff;clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
+.brand span{opacity:.7;font-weight:500;letter-spacing:0;font-family:"IBM Plex Sans Thai",sans-serif}
+.cover h1{font-size:clamp(30px,4.6vw,48px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;font-size:14px}
+.meta span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:1px 12px}
+.meta .st{background:#fff;color:var(--navy);font-weight:600;border-color:#fff}
+.sum{font-size:18px;line-height:1.65;max-width:62ch;margin:0;color:rgba(255,255,255,.92)}
+.demo{max-width:900px;margin:0 auto;font-size:13px;color:rgba(255,255,255,.6);margin-top:18px}
+</style>
+<header class="cover">
+  <div class="wrap">
+    <p class="brand"><i></i>PRIME SOLUTION <span>· แผนงานพัฒนา</span></p>
+    <h1>ยืนยันการแพ็กอัตโนมัติเมื่อสแกนครบ</h1>
+    <p class="meta"><span class="st">รออนุมัติ</span><span>2026-12-08</span><span>prime-wms-web</span><span>prime-wms-packing-core</span></p>
+    <p class="sum">เมื่อสแกนสินค้าครบทุกรายการของ order ในหน้า Scan pack ระบบจะยืนยันการแพ็กเองหลังนับถอยหลัง 3 วินาที ผู้ใช้ยกเลิกได้ระหว่างนับ ลดการลืมกดยืนยันที่ทำให้ order ค้าง เปิดหรือปิดได้รายลูกค้าผ่าน system config</p>
+  </div>
+</header>
+
+<style>
+main{max-width:900px;margin:-64px auto 0;padding:0 16px 72px;position:relative}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 12px 28px -20px rgba(17,42,73,.45)}
+.facts b{display:block;font-size:32px;line-height:1.1;font-weight:700;color:var(--ink)}
+.facts span{font-size:14px;color:var(--soft)}
+nav{display:flex;gap:8px;overflow-x:auto;margin:22px 0 0;padding-bottom:4px}
+nav a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:var(--card)}
+nav a:hover,nav a:focus-visible{background:var(--navy);color:#fff;border-color:var(--navy);outline:none}
+section{margin-top:44px}
+h2{font-size:24px;line-height:1.25;margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:10px}
+h2::before{content:"";flex:none;width:8px;height:20px;background:var(--ink);clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
+h3{font-size:17px;margin:20px 0 6px;font-weight:600}
+p,li{max-width:70ch}
+ul,ol{padding-left:1.3em}
+li{margin:4px 0}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+  <div class="facts">
+    <div><b>5</b><span>ไฟล์ที่ต้องแก้</span></div>
+    <div><b>0</b><span>API ใหม่ ใช้ของเดิม</span></div>
+    <div><b>1</b><span>ค่า config ใหม่ ปิดไว้ก่อน</span></div>
+    <div><b>3</b><span>คำถามรอตัดสินใจ</span></div>
+  </div>
+  <nav aria-label="หัวข้อ"><a href="#problem">ปัญหา</a><a href="#scope">ขอบเขต</a><a href="#where">ทำที่ไหน</a><a href="#how">ทำอย่างไร</a><a href="#mock">mockup UI</a><a href="#risk">ความเสี่ยง</a><a href="#test">ทดสอบ</a><a href="#q">คำถาม</a></nav>
+
+  <section id="problem"><h2>ปัญหา</h2>
+  <p>พนักงานสแกนสินค้าครบแล้วต้องกด "ยืนยันการแพ็ก" อีกครั้ง ช่วงงานเยอะมักลืมกด order จึงค้างอยู่ที่สถานะกำลังแพ็ก ขั้นตอนส่งของถัดไปเริ่มไม่ได้ และหัวหน้าต้องไล่ตามกดยืนยันให้ทีหลัง</p></section>
+
+<style>
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.scope div{border-radius:14px;padding:14px 16px;background:var(--panel)}
+.scope b{display:block;margin-bottom:4px}
+.scope .no{background:transparent;border:1px dashed var(--line)}
+</style>
+  <section id="scope"><h2>project และขอบเขต</h2>
+  <div class="scope">
+    <div><b>ทำ</b>ยืนยันอัตโนมัติในหน้า Scan pack เมื่อจำนวนที่สแกนเท่ากับจำนวนที่ต้องแพ็กทุกรายการ · นับถอยหลังพร้อมปุ่มยกเลิก · ค่าเปิด/ปิดใน system config</div>
+    <div class="no"><b>ไม่ทำ</b>การปิดกล่องอัตโนมัติ · การพิมพ์เอกสารหลังยืนยัน · หน้า Packing แบบ default (<code>packDefaults</code>)</div>
+  </div></section>
+
+<style>
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:#fff;background:var(--navy);font-weight:600}
+.repo{white-space:nowrap;font-weight:600}
+.pill{font-size:13px;border-radius:999px;padding:0 10px;background:var(--panel);white-space:nowrap}
+</style>
+  <section id="where"><h2>ทำที่ไหน</h2>
+  <div class="tbl"><table>
+    <tr><th>repo</th><th>ไฟล์</th><th>สิ่งที่เปลี่ยน</th><th>ใหม่/แก้</th></tr>
+    <tr><td class="repo">packing-core</td><td><code>internal/services/system-config-service/get-system-config.go</code></td><td>ส่งค่า <code>pack_auto_confirm</code> กลับไปด้วย</td><td><span class="pill">แก้</span></td></tr>
+    <tr><td class="repo">packing-core</td><td><code>internal/services/packing-service/confirm-packing.go</code></td><td>ตรวจว่าสแกนครบจริงและยังไม่เคยยืนยัน ก่อนบันทึก</td><td><span class="pill">แก้</span></td></tr>
+    <tr><td class="repo">web</td><td><code>src/stores/packing/system-config-packing.store.ts</code></td><td>เก็บค่า <code>autoConfirm</code></td><td><span class="pill">แก้</span></td></tr>
+    <tr><td class="repo">web</td><td><code>src/composables/usePackScanQueue.ts</code></td><td>บอกได้ว่าคิวสแกนส่งครบแล้วหรือยัง</td><td><span class="pill">แก้</span></td></tr>
+    <tr><td class="repo">web</td><td><code>src/components/packing/packingCreate/packingScanPack/</code></td><td>เช็กครบหลังสแกน แสดงนับถอยหลัง เรียกยืนยัน</td><td><span class="pill">แก้</span></td></tr>
+  </table></div></section>
+
+<style>
+.api{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+pre{margin:0;background:var(--navy);color:#e8eef8;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+pre b{color:#9cc0ff;font-weight:600}
+</style>
+  <section id="how"><h2>ทำอย่างไร</h2>
+  <h3>หลังบ้าน</h3>
+  <ol>
+    <li>เพิ่มค่า <code>PACK_AUTO_CONFIRM</code> ในตาราง <code>system_config</code> ค่าเริ่มต้น <code>false</code> ทุกลูกค้า</li>
+    <li><code>get-system-config</code> ส่ง <code>pack_auto_confirm</code> กลับมาพร้อมค่าอื่น</li>
+    <li><code>confirm-packing</code> ปฏิเสธถ้ามีรายการที่สแกนยังไม่ครบ หรือ packing นี้ยืนยันไปแล้ว ตอบเป็นข้อความที่หน้าจอแสดงได้</li>
+  </ol>
+  <h3>API (ใช้ของเดิม เพิ่ม field)</h3>
+  <div class="api">
+<pre><b>POST /packing/get-system-config</b>
+response:
+{
+  "pack_defaults": false,
+  "pack_auto_confirm": true
+}</pre>
+<pre><b>POST /packing/confirm-packing</b>
+request:  { "outbound_code": "OB-0001" }
+error ใหม่:
+{ "error": "สแกนยังไม่ครบ 2 รายการ" }
+{ "error": "packing นี้ยืนยันไปแล้ว" }</pre>
+  </div>
+  <h3>หน้าบ้าน</h3>
+  <ol>
+    <li>store อ่าน <code>pack_auto_confirm</code> ตอนเปิดหน้า แปลงเป็น <code>autoConfirm</code></li>
+    <li>หลังสแกนแต่ละครั้ง ถ้า <code>autoConfirm</code> เปิดและทุกรายการครบ (เทียบด้วย decimal.js) ให้รอคิวสแกนส่งหมดก่อน</li>
+    <li>แสดงแถบ "สแกนครบแล้ว ยืนยันใน 3 วินาที" พร้อมปุ่มยกเลิก ระหว่างนี้ปุ่มยืนยันเดิมกดไม่ได้</li>
+    <li>ครบเวลาแล้วเรียก <code>confirm-packing</code> สำเร็จก็แสดงผลเหมือนกดยืนยันเอง พลาดก็แสดงข้อความจากหลังบ้านและเปิดปุ่มยืนยันให้กดเองได้</li>
+  </ol></section>
+
+<style>
+.plate{background:var(--panel);border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.mock{margin:0}
+.mock figcaption{font-size:14px;color:var(--soft);margin-bottom:8px}
+.mock figcaption b{color:var(--ink)}
+.screen{display:grid;gap:7px;border-radius:12px;padding:10px;background:var(--card);font-size:12px;color:var(--soft);box-shadow:0 10px 24px -18px rgba(17,42,73,.5)}
+.bar{height:26px;border-radius:6px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 10px;font-weight:600}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.input{flex:1;min-width:90px;height:28px;border-radius:6px;border:1px solid var(--wf);display:flex;align-items:center;padding:0 8px}
+.btn{height:28px;border-radius:6px;background:var(--wf2);border:1px solid var(--wf);display:flex;align-items:center;padding:0 10px;white-space:nowrap;color:var(--ink)}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.screen table{font-size:12px;background:transparent}
+.screen th{background:transparent;color:var(--soft);padding:2px 6px;border:0}
+.screen td{padding:3px 6px;border:0;border-top:1px solid var(--wf2);color:var(--ink)}
+.toast{border-radius:6px;padding:6px 8px;background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hot{outline:2px solid var(--hot);outline-offset:2px}
+</style>
+  <section id="mock"><h2>mockup UI</h2>
+  <div class="plate">
+    <figure class="mock"><figcaption><b>ก่อน</b> · สแกนครบแล้วต้องกดยืนยันเอง</figcaption><div class="screen">
+      <div class="bar">Scan pack · OB-0001</div>
+      <div class="row"><div class="input">สแกนบาร์โค้ด</div><div class="input">จำนวน</div></div>
+      <table><tr><th>สินค้า</th><th>ต้องแพ็ก</th><th>สแกนแล้ว</th></tr><tr><td>SKU-A</td><td>2</td><td>2</td></tr><tr><td>SKU-B</td><td>1.5</td><td>1.5</td></tr></table>
+      <div class="row"><div class="btn">ปิดกล่อง</div><div class="btn pri">ยืนยันการแพ็ก</div></div></div></figure>
+    <figure class="mock"><figcaption><b>หลัง</b> · กรอบส้มคือจุดที่เปลี่ยน</figcaption><div class="screen">
+      <div class="bar">Scan pack · OB-0001</div>
+      <div class="row"><div class="input">สแกนบาร์โค้ด</div><div class="input">จำนวน</div></div>
+      <table><tr><th>สินค้า</th><th>ต้องแพ็ก</th><th>สแกนแล้ว</th></tr><tr><td>SKU-A</td><td>2</td><td>2</td></tr><tr><td>SKU-B</td><td>1.5</td><td>1.5</td></tr></table>
+      <div class="toast hot"><span>สแกนครบแล้ว ยืนยันใน 3 วินาที</span><span class="btn">ยกเลิก</span></div>
+      <div class="row"><div class="btn">ปิดกล่อง</div><div class="btn hot">ยืนยันการแพ็ก (รอ)</div></div></div></figure>
+  </div></section>
+
+<style>
+.lv{font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.lv::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.lv.h{color:var(--bad)}.lv.m{color:var(--warn)}.lv.l{color:var(--good)}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:0;margin:0}
+.tests li{list-style:none;max-width:none;background:var(--panel);border-radius:14px;padding:12px 16px;margin:0}
+.tests b{display:block}
+</style>
+  <section id="risk"><h2>ความเสี่ยง</h2>
+  <div class="tbl"><table>
+    <tr><th>ระดับ</th><th>ความเสี่ยง</th><th>วิธีลด</th></tr>
+    <tr><td><span class="lv h">สูง</span></td><td>ยืนยันก่อนคิวสแกนส่งถึงหลังบ้านครบ ทำให้จำนวนที่บันทึกขาด</td><td>รอคิวว่างก่อนนับถอยหลัง และหลังบ้านตรวจซ้ำว่าสแกนครบ</td></tr>
+    <tr><td><span class="lv m">กลาง</span></td><td>ยืนยันซ้ำเมื่อเน็ตช้าแล้วผู้ใช้กดเองด้วย</td><td>ปิดปุ่มระหว่างนับ และหลังบ้านปฏิเสธ packing ที่ยืนยันแล้ว</td></tr>
+    <tr><td><span class="lv m">กลาง</span></td><td>ลูกค้าบางรายต้องการตรวจก่อนยืนยันทุกครั้ง</td><td>ค่าเริ่มต้นปิด เปิดเฉพาะลูกค้าที่ขอ</td></tr>
+    <tr><td><span class="lv l">ต่ำ</span></td><td>จำนวนทศนิยมเทียบไม่เท่ากัน เช่น 1.5 กับ 1.49999</td><td>เทียบด้วย decimal.js ตามหน่วยของสินค้า</td></tr>
+  </table></div></section>
+
+  <section id="test"><h2>วิธีทดสอบ</h2>
+  <ul class="tests">
+    <li><b>กรณีปกติ</b>สแกนครบทุกรายการ แถบนับถอยหลังขึ้น และยืนยันเองเมื่อครบ 3 วินาที</li>
+    <li><b>ยกเลิก</b>กดยกเลิกระหว่างนับ ต้องไม่ยืนยัน และกดยืนยันเองได้ตามปกติ</li>
+    <li><b>กรณีขอบ</b>ทศนิยม · สแกนเกิน · สแกนครบแล้วลบรายการ · เน็ตหลุดตอนยืนยัน · ปิด config แล้วทำงานแบบเดิม</li>
+    <li><b>หลังบ้าน</b>เรียก <code>confirm-packing</code> ตอนยังไม่ครบ และเรียกซ้ำหลังยืนยันแล้ว ต้องได้ error ที่ถูกต้อง</li>
+    <li><b>ทดสอบด้วยมือ</b>เครื่องสแกนจริงที่หน้างาน ยิงเร็วต่อเนื่อง 20 ชิ้น</li>
+  </ul></section>
+
+<style>
+.q{padding:0;margin:0;counter-reset:q}
+.q li{list-style:none;max-width:none;border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 56px;margin:10px 0;position:relative}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:600 14px/28px Montserrat,sans-serif;text-align:center}
+.q b{display:block}
+.q span{color:var(--soft)}
+.ok{margin-top:44px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;font-size:17px;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
+</style>
+  <section id="q"><h2>คำถามที่ยังค้าง</h2>
+  <ul class="q">
+    <li><b>นับถอยหลังกี่วินาที หรือยืนยันทันที</b><span>แผนนี้ใช้ 3 วินาทีเพื่อให้ยกเลิกทัน</span></li>
+    <li><b>ตั้งค่าระดับไหน</b><span>ระดับบริษัท ระดับ site หรือรายคลังสินค้า</span></li>
+    <li><b>หลังยืนยันอัตโนมัติ ต้องพิมพ์ใบแพ็กต่อเลยไหม</b><span>ตอนนี้อยู่นอกขอบเขต ถ้าต้องการจะเพิ่มอีก 1 ไฟล์</span></li>
+  </ul></section>
+
+  <p class="ok">ตอบคำถาม 3 ข้อด้านบน หรือแก้แผนตรงไหนก็ได้ เมื่ออนุมัติแล้ว AI จึงจะเริ่มเขียนโค้ด</p>
+</main>
+</body>
+</html>
