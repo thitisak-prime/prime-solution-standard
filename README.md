@@ -28,6 +28,7 @@ docs/writing-skills.md              วิธีเขียนสกิล
 | code-review | เรียกใช้เอง `/code-review` |
 | review-local | เรียกใช้เอง `/review-local fe=<หน้าบ้าน> be=<หลังบ้าน> [commit=<sha>]` |
 | plan-dev | เรียกใช้เอง `/prime:plan-dev <งานที่จะทำ> fe=<หน้าบ้าน> be=<หลังบ้าน>` ได้แผนเป็นหน้า HTML (ใน Claude เผยแพร่เป็น artifact ให้ด้วย) |
+| case | เรียกใช้เอง `/prime:case <เล่าปัญหา หรือเรื่องที่จะแก้>` เพิ่ม/แก้เคสใน blueprint แล้วส่งขึ้น GitHub ให้เอง (ใส่ `pr` เพื่อเปิด PR แทน) |
 | review-git | เรียกใช้เอง `/review-git <ลิงก์ PR>` (วางได้ 1–2 ลิงก์ หน้าบ้าน/หลังบ้าน) ต้องมี [GitHub CLI](https://cli.github.com) และ `gh auth login` |
 
 ## กฎการตั้งชื่อ (สรุป)
