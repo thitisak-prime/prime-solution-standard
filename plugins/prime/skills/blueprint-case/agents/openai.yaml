@@ -1,0 +1,3 @@
+# Codex: ปิดการเรียกอัตโนมัติ ต้องพิมพ์ $blueprint-case เอง
+policy:
+  allow_implicit_invocation: false

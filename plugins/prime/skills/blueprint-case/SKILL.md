@@ -1,13 +1,13 @@
 ---
-name: case
+name: blueprint-case
 description: Add a new customer problem case to the Prime Solution blueprint repo, or update an existing one (status, cause, fix, wireframe), and publish it straight to GitHub so the blueprint site rebuilds.
 argument-hint: "<เล่าปัญหา หรือบอกเรื่องที่จะแก้ / ลิงก์หน้าเรื่อง> [pr] [repo=owner/name]"
 disable-model-invocation: true
 ---
 
-# Case
+# Blueprint Case
 
-> ประเภท: เรียกใช้เอง: `/prime:case` (Claude) หรือ `$case` (Codex)
+> ประเภท: เรียกใช้เอง: `/prime:blueprint-case` (Claude) หรือ `$blueprint-case` (Codex)
 
 เพิ่มเคสปัญหาลูกค้าใหม่ หรือแก้เคสเดิม ใน repo blueprint แล้วส่งขึ้น GitHub ให้เอง
 ผู้ใช้ไม่ต้อง commit หรือ push เอง เว็บ blueprint (Vercel) จะสร้างหน้าใหม่ภายในประมาณ 1 นาที
